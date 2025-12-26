@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone">
+    <!-- HEADER -->
+    <header class="top">
+      <h1>Weather App</h1>
+
+      <div class="search">
+        <input id="cityInput" type="text" placeholder="Search city..." autocomplete="off">
+        <div id="dropdown" class="dropdown"></div>
+      </div>
+    </header>
+
+    <!-- CURRENT WEATHER -->
+    <section class="current">
+      <div id="city" class="city">Manila</div>
+      <div id="icon" class="icon">☀️</div>
+      <div id="temp" class="temp">--°</div>
+      <div class="meta">
+        <span>💧 <span id="humidity">--</span>%</span>
+        <span>🌬️ <span id="wind">--</span> m/s</span>
+      </div>
+    </section>
+
+    <!-- 5 DAY FORECAST -->
+    <section class="forecast">
+      <h2>5-Day Forecast</h2>
+      <div id="days" class="days"></div>
+    </section>
+
+    <!-- THEME TOGGLE -->
+    <footer class="footer">
+      <button id="themeBtn" class="glow-btn">Toggle Day / Night</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+/* ==========================================================
+   Neon Weather — styles.css (FULL UPDATED)
+   - Same dark grey + neon blue/red scheme
+   - Phone vertical layout, symmetric
+   - Button FULL glow (not border-only)
+   - FIXED Day mode: readable text, NOT washed out
+   - Dropdown + cards remain visible in both themes
+   ========================================================== */
+
+   :root{
+    --bg-dark:#050608;
+    --bg-panel:#0f1217;
+    --text:#ffffff;
+  
+    --blue:#3b82ff;
+    --blueSoft:#58a6ff;
+    --red:#ff2e4d;
+  
+    --glowBlue: 0 0 20px rgba(88,166,255,0.90),
+                0 0 40px rgba(59,130,255,0.60);
+  
+    --glowRed: 0 0 20px rgba(255,46,77,0.90),
+               0 0 40px rgba(255,46,77,0.60);
+  
+    --shadowPhone: 0 30px 80px rgba(0,0,0,0.80);
+    --cardRadius: 22px;
+    --phoneRadius: 32px;
+  }
+  
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  
+  body{
+    margin:0;
+    height:100vh;
+    display:grid;
+    place-items:center;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+  
+    /* Dark starry vibe */
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.18) 50%, transparent 52%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.14) 50%, transparent 52%),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.12) 50%, transparent 52%),
+      radial-gradient(900px 520px at 25% 15%, rgba(59,130,255,0.16), transparent 62%),
+      radial-gradient(900px 520px at 78% 74%, rgba(88,166,255,0.12), transparent 65%),
+      linear-gradient(180deg, #050608, #0a0c10);
+  }
+  
+  /* PHONE LAYOUT */
+  .phone{
+    width: 360px;
+    height: 680px;
+    background: linear-gradient(180deg, #10141b, #07090d);
+    border-radius: var(--phoneRadius);
+    padding: 18px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    box-shadow: var(--shadowPhone);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  /* HEADER */
+  .top{
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+  }
+  
+  .top h1{
+    text-align:center;
+    margin:4px 0 0;
+    color: var(--blueSoft);
+    letter-spacing: 0.2px;
+  }
+  
+  /* SEARCH */
+  .search{
+    position:relative;
+  }
+  
+  .search input{
+    width:100%;
+    padding:12px 12px;
+    border-radius:14px;
+    border: 1px solid rgba(255,255,255,0.10);
+    outline:none;
+  
+    background:#1b1f27;
+    color:rgba(255,255,255,0.95);
+  
+    box-shadow: var(--glowBlue);
+  }
+  
+  .search input::placeholder{
+    color: rgba(255,255,255,0.55);
+  }
+  
+  /* Dropdown suggestions */
+  .dropdown{
+    position:absolute;
+    top:48px;
+    left:0;
+    width:100%;
+    background:#12151c;
+    border-radius:14px;
+    overflow:hidden;
+    display:none;
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 22px 50px rgba(0,0,0,0.65);
+    z-index: 20;
+  }
+  
+  .dropdown div{
+    padding:10px 12px;
+    cursor:pointer;
+    color: rgba(255,255,255,0.92);
+  }
+  
+  .dropdown div:hover{
+    background:#1f2430;
+  }
+  
+  /* CURRENT WEATHER */
+  .current{
+    flex:1;
+    background:#12151c;
+    border-radius: var(--cardRadius);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    box-shadow: var(--glowBlue);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  .city{
+    font-size:20px;
+    opacity:0.88;
+    text-align:center;
+  }
+  
+  .icon{
+    font-size:64px;
+    line-height: 1;
+  }
+  
+  .temp{
+    font-size:56px;
+    font-weight:900;
+    letter-spacing: -0.5px;
+  }
+  
+  .meta{
+    display:flex;
+    gap:18px;
+    opacity:0.85;
+    font-size: 14px;
+  }
+  
+  /* FORECAST */
+  .forecast{
+    background:#12151c;
+    border-radius: var(--cardRadius);
+    padding:14px;
+    box-shadow: var(--glowBlue);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  
+  .forecast h2{
+    margin:0 0 10px;
+    font-size:14px;
+    opacity:0.80;
+    text-align:left;
+    letter-spacing: 0.3px;
+  }
+  
+  .days{
+    display:flex;
+    justify-content:space-between;
+    gap: 8px;
+  }
+  
+  .day{
+    text-align:center;
+    font-size:12px;
+    flex: 1;
+    padding: 8px 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  
+  .day span{
+    display:block;
+  }
+  
+  .day span:nth-child(1){
+    opacity: 0.85;
+    font-weight: 700;
+  }
+  .day span:nth-child(2){
+    font-size: 18px;
+    margin: 4px 0;
+  }
+  .day span:nth-child(3){
+    opacity: 0.90;
+    font-weight: 800;
+  }
+  
+  /* FOOTER */
+  .footer{
+    display:flex;
+    justify-content:center;
+  }
+  
+  /* FULL BUTTON GLOW */
+  .glow-btn{
+    width: 100%;
+    padding:12px 18px;
+    border-radius:18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    cursor:pointer;
+    font-weight:800;
+    letter-spacing: 0.2px;
+  
+    background: var(--blue);
+    color:white;
+  
+    box-shadow: var(--glowBlue);
+    transition: transform .12s ease, background .18s ease, box-shadow .18s ease;
+  }
+  
+  .glow-btn:hover{
+    background: var(--red);
+    box-shadow: var(--glowRed);
+  }
+  
+  .glow-btn:active{
+    transform: translateY(1px) scale(0.995);
+  }
+  
+  /* =========================
+     DAY MODE (FIXED)
+     - readable, not washed out
+     - keeps neon scheme
+     ========================= */
+  body.day{
+    /* soft sky gradient + faint star specks */
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(15,23,42,0.14) 50%, transparent 52%),
+      radial-gradient(1px 1px at 70% 20%, rgba(15,23,42,0.12) 50%, transparent 52%),
+      radial-gradient(1px 1px at 40% 80%, rgba(15,23,42,0.10) 50%, transparent 52%),
+      radial-gradient(900px 520px at 25% 15%, rgba(59,130,255,0.20), transparent 62%),
+      linear-gradient(180deg, #b9d7ff, #7fb1ff);
+    color: #0b1020;
+  }
+  
+  body.day .phone{
+    background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(240,246,255,0.84));
+    color: #0b1020;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    border: 1px solid rgba(15,23,42,0.10);
+  }
+  
+  body.day .top h1{
+    color: #1d4ed8; /* readable strong blue */
+  }
+  
+  body.day .search input{
+    background: rgba(15,23,42,0.08);
+    color: #0b1020;
+    border: 1px solid rgba(15,23,42,0.14);
+    box-shadow:
+      0 0 18px rgba(88,166,255,0.45),
+      0 10px 24px rgba(0,0,0,0.18);
+  }
+  body.day .search input::placeholder{
+    color: rgba(11,16,32,0.55);
+  }
+  
+  body.day .dropdown{
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(15,23,42,0.12);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.20);
+  }
+  body.day .dropdown div{
+    color: #0b1020;
+  }
+  body.day .dropdown div:hover{
+    background: rgba(59,130,255,0.12);
+  }
+  
+  body.day .current,
+  body.day .forecast{
+    background: rgba(255,255,255,0.62);
+    border: 1px solid rgba(15,23,42,0.12);
+    box-shadow:
+      0 12px 30px rgba(0,0,0,0.20),
+      0 0 26px rgba(88,166,255,0.30);
+  }
+  
+  body.day .city{ opacity: 0.95; }
+  body.day .temp{ color: #0b1020; }
+  body.day .meta{ opacity: 0.90; }
+  
+  body.day .forecast h2{
+    color: rgba(11,16,32,0.72);
+    opacity: 1;
+  }
+  
+  body.day .day{
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(15,23,42,0.10);
+  }
+  
+  body.day .glow-btn{
+    background: var(--blue);
+    color: #ffffff;
+    box-shadow: var(--glowBlue);
+  }
+  body.day .glow-btn:hover{
+    background: var(--red);
+    box-shadow: var(--glowRed);
+  }
+  
+  /* small screen */
+  @media (max-width: 390px){
+    .phone{ width: min(360px, 94vw); }
+  }
